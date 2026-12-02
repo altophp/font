@@ -35,9 +35,9 @@ final readonly class GlyfCompactor
     private const int WE_HAVE_A_TWO_BY_TWO = 0x0080;
 
     private const array SUPPORTED_TABLES = [
-        'DSIG', 'HVAR', 'MERG', 'MVAR', 'OS/2', 'STAT', 'VVAR', 'avar', 'cmap', 'cvar', 'cvt ',
-        'fpgm', 'fvar', 'gasp', 'glyf', 'gvar', 'head', 'hhea', 'hmtx', 'loca',
-        'kern', 'maxp', 'meta', 'name', 'post', 'prep', 'trak', 'vhea', 'vmtx',
+        'DSIG', 'HVAR', 'LTSH', 'MERG', 'MVAR', 'OS/2', 'STAT', 'VDMX', 'VVAR', 'avar', 'cmap',
+        'cvar', 'cvt ', 'fpgm', 'fvar', 'gasp', 'glyf', 'gvar', 'hdmx', 'head', 'hhea', 'hmtx',
+        'loca', 'kern', 'maxp', 'meta', 'name', 'post', 'prep', 'trak', 'vhea', 'vmtx',
     ];
 
     private const array DROPPABLE_HINTING_TABLES = [
@@ -65,7 +65,7 @@ final readonly class GlyfCompactor
         HintingPolicy $hinting,
         LayoutPolicy $layout,
     ): GlyfSubset {
-        self::rejectUnsupportedTables($document, $hinting, $layout);
+        self::rejectUnsupportedTables($document, $layout);
         $glyphIds = GlyphIdMap::fromRetained($glyphCount, $retainedGlyphs);
         [$glyf, $loca, $newOffsets] = self::buildGlyfAndLoca(
             $sourceGlyf,
@@ -207,6 +207,18 @@ final readonly class GlyfCompactor
             $replacements['MERG'] = MergCompactor::compact($merg, $glyphIds);
         }
 
+        $ltsh = HintingPolicy::Keep === $hinting ? $document->table('LTSH') : null;
+
+        if (null !== $ltsh) {
+            $replacements['LTSH'] = LtshCompactor::compact($ltsh, $glyphIds);
+        }
+
+        $hdmx = HintingPolicy::Keep === $hinting ? $document->table('hdmx') : null;
+
+        if (null !== $hdmx) {
+            $replacements['hdmx'] = HdmxCompactor::compact($hdmx, $glyphIds);
+        }
+
         $removed = HintingPolicy::Drop === $hinting ? self::DROPPABLE_HINTING_TABLES : [];
 
         if (null !== $document->table('meta')) {
@@ -296,6 +308,14 @@ final readonly class GlyfCompactor
             $warnings[] = 'Legacy kern pairs were compacted with remapped glyph IDs.';
         }
 
+        if (null !== $ltsh) {
+            $warnings[] = 'LTSH linear thresholds were compacted with remapped glyph IDs.';
+        }
+
+        if (null !== $hdmx) {
+            $warnings[] = 'hdmx device widths were compacted with remapped glyph IDs.';
+        }
+
         return new GlyfSubset(
             $document->withTables($replacements, $removed),
             \count($remappedUnicode),
@@ -306,15 +326,10 @@ final readonly class GlyfCompactor
 
     private static function rejectUnsupportedTables(
         SfntDocument $document,
-        HintingPolicy $hinting,
         LayoutPolicy $layout,
     ): void {
         foreach ($document->tableTags() as $tag) {
             if (\in_array($tag, self::SUPPORTED_TABLES, true)) {
-                continue;
-            }
-
-            if (HintingPolicy::Drop === $hinting && \in_array($tag, self::DROPPABLE_HINTING_TABLES, true)) {
                 continue;
             }
 
