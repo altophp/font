@@ -9,6 +9,11 @@
 - Unsorted or overlapping `cmap` segments and groups are rejected.
 - Exceptions thrown by `Font::fromFile()`, `Font::fromBytes()`, and
   `FontLoader::load()` no longer carry the font bytes in their trace.
+- Compact subsets with `HintingPolicy::Keep` rebuild `hdmx` and `LTSH` for the
+  retained glyphs and keep `VDMX` unchanged, instead of throwing
+  `UnsupportedFontException`.
+- The table documentation describes how each `HintingPolicy` handles `gasp`,
+  `hdmx`, `LTSH`, and `VDMX` in each glyph ID mode.
 
 ## [0.10.1] - 2026-10-17
 
