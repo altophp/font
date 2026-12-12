@@ -14,7 +14,14 @@ platform your users read on, not on the font alone.
 
 ## Keep or drop
 
-`HintingPolicy::Keep` is the default and leaves every table above in place.
+`HintingPolicy::Keep` is the default and keeps the glyph instructions and
+every table above. `GlyphIdPolicy::Compact` renumbers the retained glyphs, so
+it rebuilds the two tables that store one value per glyph: `hdmx` keeps the
+device widths and `LTSH` the thresholds of the retained glyphs, in their new
+order. `VDMX` stores font-wide bounds per size, not per glyph, and stays
+unchanged: its values still bound the subset. `SubsetResult::$warnings`
+reports each rebuilt table.
+
 `HintingPolicy::Drop` removes the glyph instructions and the `cvar`, `cvt `,
 `fpgm`, `prep`, `hdmx`, `LTSH`, and `VDMX` tables:
 

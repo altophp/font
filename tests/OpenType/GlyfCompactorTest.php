@@ -78,6 +78,88 @@ final class GlyfCompactorTest extends TestCase
         );
     }
 
+    public function testItRebuildsDeviceMetricTablesWhenHintingIsKept(): void
+    {
+        $source = Font::fromFile(self::deviceMetricsFontPath());
+        $result = $source->subset(new SubsetOptions(
+            UnicodeSet::fromText('Á'),
+            HintingPolicy::Keep,
+            GlyphIdPolicy::Compact,
+        ));
+        $document = $result->font->sfntDocument();
+
+        self::assertSame(3, $result->font->face()->glyphCount);
+        self::assertSame("\0\0\0\3\x01\x02\x05", $document->table('LTSH'));
+        self::assertSame(
+            "\0\0\0\2\0\0\0\x08"
+            . "\x0C\x09\x05\x09\x08\0\0\0"
+            . "\x10\x0C\x07\x0C\x0B\0\0\0",
+            $document->table('hdmx'),
+        );
+        self::assertSame(self::vdmx(), $document->table('VDMX'));
+        self::assertSame("\xB0\x00", $document->table('fpgm'));
+        self::assertSame("\xB0\x00", $document->table('prep'));
+        self::assertSame("\0\0", $document->table('cvt '));
+        self::assertContains('LTSH linear thresholds were compacted with remapped glyph IDs.', $result->warnings);
+        self::assertContains('hdmx device widths were compacted with remapped glyph IDs.', $result->warnings);
+
+        $reparsed = Font::fromBytes($result->font->toSfnt());
+        $glyphCount = $reparsed->face()->glyphCount;
+        $ltsh = new BinaryReader(self::table($reparsed->sfntDocument(), 'LTSH'), 'reparsed LTSH');
+        $hdmx = new BinaryReader(self::table($reparsed->sfntDocument(), 'hdmx'), 'reparsed hdmx');
+
+        self::assertSame($glyphCount, $ltsh->uint16(2));
+        self::assertSame(4 + $glyphCount, $ltsh->length());
+        self::assertSame(8 + $hdmx->uint16(2) * $hdmx->int32(4), $hdmx->length());
+        self::assertGreaterThanOrEqual(2 + $glyphCount, $hdmx->int32(4));
+
+        for ($record = 0; $record < $hdmx->uint16(2); ++$record) {
+            $offset = 8 + $record * $hdmx->int32(4);
+            $maxWidth = 0;
+
+            for ($glyphId = 0; $glyphId < $glyphCount; ++$glyphId) {
+                $maxWidth = max($maxWidth, $hdmx->uint8($offset + 2 + $glyphId));
+            }
+
+            self::assertSame($maxWidth, $hdmx->uint8($offset + 1));
+        }
+    }
+
+    public function testItKeepsDeviceMetricTablesUnchangedWhenGlyphIdsArePreserved(): void
+    {
+        $source = Font::fromFile(self::deviceMetricsFontPath());
+        $result = $source->subset(new SubsetOptions(UnicodeSet::fromText('Á')));
+        $document = $result->font->sfntDocument();
+
+        foreach (['LTSH', 'hdmx', 'VDMX'] as $tag) {
+            self::assertSame($source->sfntDocument()->table($tag), $document->table($tag));
+        }
+    }
+
+    public function testItDropsDeviceMetricTablesWithHinting(): void
+    {
+        $result = Font::fromFile(self::deviceMetricsFontPath())->subset(new SubsetOptions(
+            UnicodeSet::fromText('Á'),
+            HintingPolicy::Drop,
+            GlyphIdPolicy::Compact,
+        ));
+
+        foreach (['cvt ', 'fpgm', 'hdmx', 'LTSH', 'prep', 'VDMX'] as $tag) {
+            self::assertNotContains($tag, $result->font->face()->tables);
+        }
+
+        self::assertNotContains('LTSH linear thresholds were compacted with remapped glyph IDs.', $result->warnings);
+        self::assertNotContains('hdmx device widths were compacted with remapped glyph IDs.', $result->warnings);
+    }
+
+    public function testItRejectsMalformedDeviceMetricTablesWhenHintingIsKept(): void
+    {
+        $this->expectException(InvalidFontException::class);
+        $this->expectExceptionMessage('LTSH numGlyphs 4 does not match the font glyph count 5.');
+
+        self::compactDirect(self::fontPath(), ['LTSH' => "\0\0\0\4\1\1\1\1"]);
+    }
+
     public function testItAppliesLayoutPolicies(): void
     {
         $path = self::temporaryPath('gsub.ttf');
@@ -271,6 +353,31 @@ final class GlyfCompactorTest extends TestCase
         TinyTrueTypeFont::write($path);
 
         return $path;
+    }
+
+    private static function deviceMetricsFontPath(): string
+    {
+        $path = self::temporaryPath('hinted.ttf');
+        TinyTrueTypeFont::writeHinted($path);
+        $hdmx = pack('nnN', 0, 2, 8)
+            . "\x0C\x0E\x05\x09\x06\x0E\x08\0"
+            . "\x10\x12\x07\x0C\x08\x12\x0B\0";
+        $document = Font::fromFile($path)->sfntDocument()->withTables([
+            'hdmx' => $hdmx,
+            'LTSH' => "\0\0\0\5\x01\x02\x03\x04\x05",
+            'VDMX' => self::vdmx(),
+        ], ['cvar']);
+        file_put_contents($path, $document->toSfnt());
+
+        return $path;
+    }
+
+    private static function vdmx(): string
+    {
+        $ratioRange = pack('CCCC', 1, 1, 1, 1);
+        $group = pack('nCC', 1, 12, 12) . pack('nnn', 12, 10, 0xFFFD);
+
+        return pack('nnn', 1, 1, 1) . $ratioRange . pack('n', 6 + 4 + 2) . $group;
     }
 
     private static function temporaryPath(string $suffix): string

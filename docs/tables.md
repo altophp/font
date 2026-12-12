@@ -35,7 +35,9 @@ dropped, or refused:
 
 - `cmap`, `hmtx`, `hhea`, `maxp`, `OS/2`, and `post` are rewritten for the selection in both modes. Compact mode switches `post` to format 3 when glyph names must go.
 - `glyf` and `loca` keep unselected glyphs as empty slots in preserve mode. Compact mode renumbers them and remaps compound references.
-- `cvt `, `fpgm`, `prep`, `gasp`, `hdmx`, `LTSH`, `VDMX`, and `cvar` are kept with `HintingPolicy::Keep` and dropped with `Drop`, in both modes. See [Hinting](tables/hinting.md).
+- `cvt `, `fpgm`, `prep`, `VDMX`, and `cvar` are kept unchanged with `HintingPolicy::Keep` and dropped with `Drop`, in both modes. See [Hinting](tables/hinting.md).
+- `hdmx` and `LTSH` are kept with `HintingPolicy::Keep` and dropped with `Drop`. Preserve mode keeps them unchanged. Compact mode rebuilds them for the retained glyphs.
+- `gasp` holds no glyph identifiers and is kept in both modes, whatever the `HintingPolicy`.
 - `GSUB`, `GPOS`, and `GDEF` are kept, reduced, or dropped by `LayoutPolicy`. Compact mode also remaps them. See [Layout](tables/layout.md).
 - `kern` format 0 is kept. Compact mode remaps it independently of `LayoutPolicy`.
 - `fvar`, `avar`, `gvar`, `HVAR`, `vhea`, `vmtx`, and `VVAR` are kept. Compact mode remaps them. See [Variable fonts](tables/variations.md).
