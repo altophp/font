@@ -15,10 +15,20 @@ style, find a matching face, or keep only the characters your application uses.
   <a href="https://github.com/sponsors/smnandre"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/smnandre?logo=githubsponsors&amp;logoColor=00B7FF&amp;label=%20Sponsor&amp;labelColor=050608&amp;color=00B7FF"></a>
 </p>
 
-## Read a font
+## Installation
 
-Save this as `inspect.php`, place your font at `fonts/Inter-Regular.ttf`,
-and run `php inspect.php`:
+```sh
+composer require alto/font
+```
+
+Requires PHP 8.4 or later with Iconv and Zlib. To read WOFF2 files, install
+the Brotli extension or executable. To write WOFF2, pass a compressor to
+the writer. See [Compression](docs/compress.md).
+
+## Quick Start
+
+Save this example as `inspect.php` next to `vendor/`. Place your font at
+`fonts/Inter-Regular.ttf`, then run `php inspect.php`.
 
 ```php
 <?php
@@ -34,16 +44,6 @@ printf("%s %s\n", $font->metadata()->family, $font->metadata()->subfamily);
 
 For Inter Regular, this prints `Inter Regular`. See
 [Getting started](docs/getting-started.md) to check which characters it contains.
-
-## Installation
-
-```sh
-composer require alto/font
-```
-
-Requires PHP 8.4+ with Iconv and Zlib. WOFF2 adds Brotli: the PHP extension
-or the executable to read, and a compressor passed to the writer; see
-[Compression](docs/compress.md).
 
 ## Create a smaller font for your text
 
