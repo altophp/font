@@ -1,19 +1,24 @@
 # CHANGELOG
 
-## [Unreleased]
+## [0.11.0] - 2026-12-29
+
+### Changed
+
+- `CmapTable::mappings()` returns a generator and accepts an optional
+  `UnicodeSet` filter. Use `iterator_to_array()` if you need an array.
+- The `CmapTable` constructor is private. Use `CmapTable::parse()`.
+- Remove the PHP upper bound in Composer. The minimum remains PHP 8.4.
 
 ### Fixed
 
-- The character map keeps its segments instead of one entry per codepoint, so a
-  crafted `cmap` can no longer exhaust memory or CPU while a font loads.
-- Unsorted or overlapping `cmap` segments and groups are rejected.
-- Exceptions thrown by `Font::fromFile()`, `Font::fromBytes()`, and
-  `FontLoader::load()` no longer carry the font bytes in their trace.
-- Compact subsets with `HintingPolicy::Keep` rebuild `hdmx` and `LTSH` for the
-  retained glyphs and keep `VDMX` unchanged, instead of throwing
-  `UnsupportedFontException`.
-- The table documentation describes how each `HintingPolicy` handles `gasp`,
-  `hdmx`, `LTSH`, and `VDMX` in each glyph ID mode.
+- Decode composite glyphs with bounded memory. Nesting deeper than 64 levels
+  raises `InvalidFontException`.
+- Keep character map segments in memory without expanding every code point.
+  Reject unsorted or overlapping `cmap` segments and groups.
+- Keep font bytes out of exception traces from `Font::fromFile()`,
+  `Font::fromBytes()` and `FontLoader::load()`.
+- Rebuild `hdmx` and `LTSH` for retained glyphs in compact subsets with
+  `HintingPolicy::Keep`. Preserve `VDMX` unchanged.
 
 ## [0.10.1] - 2026-10-17
 
@@ -75,6 +80,7 @@
 
 - Initial release.
 
+[0.11.0]: https://github.com/altophp/font/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/altophp/font/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/altophp/font/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/altophp/font/compare/v0.8.0...v0.9.0
