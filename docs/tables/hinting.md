@@ -35,7 +35,7 @@ $result = $font->subset(new SubsetOptions(
 ));
 ```
 
-For the bundled Inter sample, dropping hinting reduces a compact subset from
+For the Inter sample, dropping hinting reduces a compact subset from
 8,308 to 8,280 bytes. A saving that small does not justify a rendering change;
 other fonts, with more instructions, save more. Keep hinting unless you have
 compared small text on the devices your application targets.

@@ -12,9 +12,9 @@ to remove glyphs, then write a compressed container.
 
 ## Choose WOFF or WOFF2
 
-Write WOFF2 when you can: every current browser accepts it, and on the bundled
-Inter Latin sample it is 27% smaller than WOFF. Writing it needs Brotli, which
-PHP does not ship; [Writing WOFF2](compress/woff2.md) shows the two ways to provide it.
+Prefer WOFF2 for the web. It is 27% smaller than WOFF for the Inter Latin
+sample. [Writing WOFF2](compress/woff2.md) shows two ways to provide the
+Brotli encoder.
 Write WOFF when Brotli is not available in the runtime that produces the
 files: it needs only the Zlib extension, which the package already requires.
 

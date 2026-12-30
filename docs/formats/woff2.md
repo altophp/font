@@ -34,7 +34,7 @@ both adapters, the quality profiles, and the memory behavior.
 Output updates the required `head.flags`, may reconstruct `glyf`, `loca`, and
 `hmtx` canonically, and removes `DSIG`. Extended metadata and private data
 blocks of a source WOFF2 are not carried over when the font is written again.
-For the bundled Inter sample, the complete face measures 23,300 bytes at
+For the Inter sample, the complete face measures 23,300 bytes at
 maximum quality, against 66,912 bytes as TTF.
 
 ## Subsetting

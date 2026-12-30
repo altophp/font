@@ -76,11 +76,10 @@ assuming that a font has width (`wdth`) or any other axis.
 
 ![Recursive Ag outlines at weights 300, 600 and 900; A keeps a 650-unit advance while its outline changes.](../assets/figures/variable-weights.svg)
 
-This uses the bundled Recursive-derived sample, with the other axes fixed as
-shown. The outline changes while `A` keeps the same 650-unit advance. Each
-column comes from an ALTO read-only view; no static font was exported. Glyphs
-are placed by their advances without text shaping or kerning.
-The illustration uses the bundled variable-font fixture.
+In this sample from Recursive, only the weight changes. The outline of
+`A` changes while its advance stays at 650 units. Each column uses a
+read-only view of the same font. ALTO positions the glyphs by their
+advances without shaping or kerning.
 
 ## Return to the source for conversion or subsetting
 

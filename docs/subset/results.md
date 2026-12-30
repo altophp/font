@@ -32,7 +32,7 @@ codepoints that were found; compare it with `count($characters)`.
 - `originalGlyphCount` counts the glyph slots in the source.
 - `sfntSize` is the size of the uncompressed result in bytes, before WOFF or WOFF2 compression.
 
-For `ALTO Font 0123456789` on the bundled Inter Latin sample, 19 characters are
+For `ALTO Font 0123456789` on the Inter Latin sample, 19 characters are
 mapped and 104 glyphs stay. The grid shows which of A to Z and 0 to 9 remain
 mapped:
 
@@ -43,7 +43,7 @@ and empties the unused ones, so `$result->font->face()->glyphCount` is still
 518; `retainedGlyphCount` is the number to report. [Glyph counts](../glyphs/counts.md)
 details each count and the effect of the policies.
 
-## Read the warnings
+## Review subset changes
 
 `$result->warnings` lists what the subsetter transformed or could not keep:
 
@@ -61,7 +61,7 @@ the check above does.
 `sfntSize` is the uncompressed size. The size that matters for a web font is
 the written file: call `filesize()` on the WOFF or WOFF2 output, and compare
 the complete font and the subset in the same container. [Sizes](../compress/sizes.md)
-lists measured sizes for the bundled sample.
+lists measured sizes for the Inter sample.
 
 ## Use the new font
 
