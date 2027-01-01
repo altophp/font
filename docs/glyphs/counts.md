@@ -26,7 +26,7 @@ counts match. See [Policies](../subset/policies.md).
 
 ## Measured on the Inter sample
 
-The bundled Inter Latin sample has 518 slots:
+The Inter Latin sample has 518 slots:
 
 ![Inter Regular specimen, 518 glyphs and 2048 units per em; A is available and U+65E5 is missing from this sample.](../assets/figures/font-specimen.svg)
 

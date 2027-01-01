@@ -81,4 +81,4 @@ fallback happen in the application that uses the font.
 | Serve the font to browsers | [Compression](compress.md) |
 | Understand family, face, and glyph | [Fonts](fonts.md) |
 
-If loading fails, [Reading files](files/read.md#when-loading-fails) lists the causes.
+For help opening a file, [check the font source](files/read.md#check-the-font-source).

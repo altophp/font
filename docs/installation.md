@@ -30,4 +30,3 @@ ALTO Font is ready
 
 This checks the Composer setup without requiring a font file. Continue with
 [Getting started](getting-started.md) to load a font and inspect its characters.
-Loading failures raise the exceptions listed in [Errors](errors.md).

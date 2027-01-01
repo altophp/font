@@ -66,7 +66,7 @@ A `Font` represents one loaded face. These methods expose its data:
 Some table validation occurs when the requested data is accessed, so a
 successful load does not guarantee that every later operation succeeds.
 
-## When loading fails
+## Check the font source
 
 Missing, unreadable, empty, or malformed files and invalid face selections
 raise `InvalidFontException`, and so does a WOFF2 stream that fails to
@@ -74,8 +74,16 @@ decompress. Valid but unsupported structures raise `UnsupportedFontException`:
 CFF outlines, WOFF2 collections, or a WOFF2 file when neither `ext-brotli`
 nor the `brotli` executable is available. An `.otf` extension does not tell
 you which outlines the file holds, and renaming a file changes nothing: the
-signature decides, see [Formats](../formats.md). [Errors](../errors.md)
-describes each exception.
+signature decides, see [Formats](../formats.md).
+
+Check the path and face index before trying another file. For a valid
+WOFF2 file, confirm the PHP runtime has a [Brotli adapter](../compress/adapters.md).
+Catch `Alto\Font\Exception\FontExceptionInterface` when your application
+can use the same fallback for every candidate.
+
+ALTO rebuilds exceptions at load time to keep font bytes out of trace
+arguments. Set `zend.exception_ignore_args=On` in production to omit
+arguments from all PHP traces.
 
 ## Next
 

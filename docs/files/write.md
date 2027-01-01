@@ -86,11 +86,12 @@ A variable font is written with all its axes. A view selected with
 `withoutVariations()` to write its source, or start from a static font when
 you need one weight. See [Variable fonts](../tables/variations.md).
 
-## When writing fails
+## Check the destination
 
 - `FontWriteException`: the destination is empty, exists already, or its directory is missing or not writable.
 - `CompressionException`: Zlib or Brotli failed, the Brotli adapter is unusable in this runtime, or temporary storage is not writable; see [Adapters](../compress/adapters.md#check-the-runtime).
 - `InvalidFontException`: a required source table is malformed or inconsistent.
 
-All of them implement `FontExceptionInterface`; [Errors](../errors.md) lists
-every exception.
+Create the parent directory and choose an unused filename before retrying.
+The writer preserves existing files. Catch `Alto\Font\Exception\FontExceptionInterface`
+if the same fallback applies to all three cases.

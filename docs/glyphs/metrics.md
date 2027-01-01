@@ -30,6 +30,11 @@ raises `InvalidTextException`. A valid character absent from the font raises
 `GlyphNotFoundException`. Use [`glyphIdForCodepoint()`](../glyphs.md#resolve-a-character)
 first when absence is expected.
 
+Pass one UTF-8 codepoint to `glyphMetrics()`. Validate the text before
+calling it to avoid `InvalidTextException`. Use `glyphIdForCodepoint()`
+to check coverage and select a fallback font when needed. A character
+outside the font raises `GlyphNotFoundException`.
+
 ## Read metrics by identifier
 
 An identifier obtained from a previous call or from `glyphIdForCodepoint()`
@@ -44,9 +49,9 @@ The advance width and side bearing use the font's design units, not pixels.
 
 ![Inter A annotated with its baseline, glyph origin, next origin, 1413-unit advance and 52-unit left side bearing.](../assets/figures/glyph-metrics.svg)
 
-In this Inter fixture, `A` advances by 1,413 units and has a 52-unit left side
-bearing. Advance width is the distance to the next origin before shaping;
-it is not the width of the visible ink. The measurements use the bundled Inter fixture.
+In this Inter sample, `A` advances by 1,413 units and has a 52-unit left side
+bearing. The advance measures the distance to the next glyph origin before
+shaping. The visible outline can extend beyond that distance.
 
 ## Measure at another weight
 
@@ -69,3 +74,10 @@ Both values may be equal when that glyph's advance does not vary. See
 `leftSideBearing: int`. The values describe an individual glyph; the
 distance to the next glyph in real text also depends on kerning and shaping,
 which the package does not perform.
+
+## Updating method calls
+
+Since 0.9.0, use `face()`, `descriptor()` and `glyphMetrics()` in place of
+`getFace()`, `getDescriptor()` and `getGlyphMetrics()`. Replace `getMetrics()`
+with `metrics()` for [font-wide metrics](../fonts/metrics.md). Replace
+`metrics('A')` with `glyphMetrics('A')` for one character.

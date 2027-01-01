@@ -28,4 +28,4 @@ which is useful for filtering candidates before loading, but loading always
 trusts the signature. An `.otf` file whose signature is `0x00010000`
 therefore loads and reports `TrueType`.
 
-Loading failures raise the exceptions described in [Errors](errors.md).
+To check the path, signature and decoder, see [Reading a font](files/read.md#check-the-font-source).

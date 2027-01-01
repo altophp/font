@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-labelledby="title description">
 <title id="title">One variable font, three weights</title>
-<desc id="description">Glyph outlines Ag from the bounded Recursive fixture at weights 300, 600, and 900. The other axes are held at MONO=0, CASL=0, slnt=0, CRSV=0. These are read-only ALTO views, not exported static fonts.</desc>
+<desc id="description">The letters Ag in Recursive at weights 300, 600, and 900. All three views use the same font with MONO, CASL, slnt, and CRSV set to zero.</desc>
 <rect width="900" height="460" fill="#fafbfe"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="45" font-size="28" fill="#243047">One variable font, three weights</text>

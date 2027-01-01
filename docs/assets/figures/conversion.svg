@@ -29,6 +29,6 @@
 <text x="450" y="357" font-size="25" fill="#243047">WOFF2</text>
 <text x="600" y="357" font-size="24" fill="#2254d7">23,300 bytes</text>
 <text x="450" y="389" font-size="18" fill="#5d6878">Woff2Writer / Brotli Maximum</text>
-<text x="32" y="460" font-size="18" fill="#5d6878">Measured for this fixture. Ratios depend on the font and compression settings.</text>
+<text x="32" y="460" font-size="18" fill="#5d6878">Compression ratios depend on the font and compression settings.</text>
 </g>
 </svg>

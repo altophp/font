@@ -31,7 +31,7 @@ new WoffWriter()->write($font, $destination);
 printf("Saved %s (%d bytes)\n", basename($destination), filesize($destination));
 ```
 
-For the bundled Inter Latin sample this prints `Saved inter.woff (31792 bytes)`
+For the Inter Latin sample this prints `Saved inter.woff (31792 bytes)`
 for a 66,912-byte TTF. The glyphs are untouched: the file is smaller because
 WOFF compresses each table. [Subsetting](subset.md) is the step that removes
 glyphs, and [Compression](compress.md) covers WOFF2, which compresses further

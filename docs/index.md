@@ -28,6 +28,5 @@ A font containing the capital letter A prints `A is available`.
 - [Compression](compress.md): choose WOFF or WOFF2 and provide Brotli.
 - [Formats](formats.md): supported containers and outlines, detected by signature.
 - [Tables](tables.md): what subsetting keeps, rewrites, or refuses inside the font.
-- [Errors](errors.md): the exceptions the package raises and how to recover.
 
 Next: [Installation](installation.md).

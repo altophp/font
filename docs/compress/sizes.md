@@ -1,10 +1,8 @@
 # Sizes
 
-Measure before you decide. The same font gives different sizes depending on
-the container, the characters you keep, and the policies, and the ratios
-change from one font to the next. Every number on this page was measured on
-the bundled Inter Latin sample, a 518-glyph face; they show what each step
-changes, not what your font will save.
+These measurements use a 518-glyph Latin sample of Inter. Compare the
+same formats and settings on your own font to see how much space each
+step saves.
 
 ## The container
 

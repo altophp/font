@@ -58,7 +58,7 @@ adapter also needs a writable temporary directory.
 
 Both adapters default to `BrotliCompressionProfile::Maximum`, quality 11.
 `Fast`, quality 5, suits builds you rerun on every change. Measured with the
-`brotli` 1.2 executable on the complete bundled Inter Latin sample:
+`brotli` 1.2 executable on the complete Inter Latin sample:
 
 | Profile | Size | Time |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ new Woff2Writer(new BrotliExtensionCompressor())->write($result->font, __DIR__.'
 For the translated-interface subset of the Subsetting page, this gives 18,848
 bytes, against 27,100 bytes for the same subset as WOFF.
 
-## When writing fails
+## Brotli requirements
 
 `CompressionException` is raised when the extension lacks font mode, when the
 executable cannot be found or started, or when the temporary directory is not

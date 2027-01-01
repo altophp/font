@@ -35,7 +35,7 @@ new WoffWriter()->write($font, __DIR__.'/output/inter.woff');
 
 The extended metadata and private data blocks of a source WOFF are not
 carried over when the font is written again, and `DSIG` is removed. For the
-bundled Inter sample, the complete face measures 31,792 bytes as WOFF against
+Inter sample, the complete face measures 31,792 bytes as WOFF against
 66,912 bytes as TTF. WOFF2 compresses the same face to 23,300 bytes; see
 [Compression](../compress.md).
 

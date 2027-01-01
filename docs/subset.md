@@ -54,7 +54,7 @@ printf("Saved %s (%d bytes)\n", basename($destination), filesize($destination));
 ```
 
 In an application, `$translations` comes from the translation files rather
-than a literal. With the bundled Inter Latin sample, the script prints:
+than a literal. With the Inter Latin sample, the script prints:
 
 ```text
 98 of 98 characters mapped, 409 glyphs kept

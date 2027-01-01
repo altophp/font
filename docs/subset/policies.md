@@ -9,11 +9,10 @@ option at a time and compare the output in the application that uses it.
 
 ![Three WOFF subsets of the same Inter text: default retains 518 slots, compact reduces them to 104, and dropping hinting changes the size again.](../assets/figures/subset-options.svg)
 
-All three examples retain 104 glyphs and preserve layout. Default output is
-19,784 bytes with 518 slots; compact output is 8,308 bytes with 104 slots.
-Dropping hinting reduces this sample to 8,280 bytes. The small additional saving
-does not establish that removing hinting is appropriate for your renderer.
-The measurements use the bundled Inter fixture.
+All three subsets of Inter retain 104 glyphs and preserve layout. The
+default output uses 19,784 bytes for 518 slots. Compact numbering reduces
+that to 8,308 bytes for 104 slots. Dropping hinting saves another 28 bytes.
+Check small text in your target application before giving up hinting.
 
 ## Compact glyph numbers
 
@@ -49,13 +48,10 @@ Compare its file size with a default subset written in the same format.
 It can reject fonts containing structures that cannot be safely rewritten;
 see the [support reference](../tables.md).
 
-Keep the default if another part of your application stores original glyph
-identifiers. Compact mode also removes glyph names, and one renderer is known
-to depend on them: CoreText renders Recursive differently without its glyph
-names and extra glyphs, as the
-[technical diagnosis](https://github.com/altophp/font/blob/main/tests/Validation/RECURSIVE_RENDERING.md)
-records. Matching outlines and positioning do not guarantee matching pixels
-on every renderer; compare small text as well as large text before shipping.
+Keep the default if your application stores the original glyph identifiers.
+Compact mode also removes glyph names. In Recursive, removing those names
+can change how CoreText draws small text even when the outlines and spacing
+stay the same. Check the subset at small and large sizes on your target devices.
 
 ## Remove hinting
 
